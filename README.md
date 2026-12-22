@@ -1,30 +1,39 @@
-# 1976_map_vue
+# 1976_map
 
-This is a continuation of my original [1976 memorial map project](https://github.com/pvanheus/1976).
-## Project setup
+An interactive map and table of the casualties of the 1976 uprising in the
+Western Cape, built with [SvelteKit](https://svelte.dev/docs/kit) and
+[Leaflet](https://leafletjs.com/). A continuation of the
+[1976 memorial map project](https://github.com/pvanheus/1976).
+
+## Data
+
+Casualty records are fetched at runtime from
+`https://raw.githubusercontent.com/pvanheus/1976/master/1976_cape_deaths.json`.
+
+## Development
+
 ```
 npm install
+npm run dev
 ```
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+## Build
 
-### Compiles and minifies for production
 ```
 npm run build
 ```
 
-### Run your tests
-```
-npm run test
-```
+Static output is written to `build/`.
 
-### Lints and fixes files
-```
-npm run lint
-```
+## Map tiles
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+Thunderforest tiles are used when a `VITE_TF_KEY` build-time environment
+variable is set (e.g. in Netlify). Otherwise the site falls back to
+OpenStreetMap tiles. Use a domain-locked Thunderforest API key.
+
+## Checks
+
+```
+npm run check   # svelte-check type checking
+npm run lint    # prettier --check
+```

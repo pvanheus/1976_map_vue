@@ -1,12 +1,9 @@
 [build]
-  base    = "."
-  command = "npm run-script build"
-  publish = "dist"
-  functions = "functions"
+  command = "npm run build"
+  publish = "build"
 
 [[redirects]]
   from = "https://heuristic-blackwell-d6e0a7.netlify.com"
   to = "https://1976.webbedfeet.co.za"
   status = 200
   force = true
-

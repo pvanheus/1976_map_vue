@@ -1,0 +1,133 @@
+<script lang="ts">
+	import type { Person } from '#lib/person';
+
+	let { data }: { data: Person[] } = $props();
+
+	type SortKey = 'person' | 'date_of_death' | 'place' | 'detail';
+	const columns: { key: SortKey; label: string }[] = [
+		{ key: 'person', label: 'Name' },
+		{ key: 'date_of_death', label: 'Date of Death' },
+		{ key: 'place', label: 'Place' },
+		{ key: 'detail', label: 'COD' },
+	];
+
+	let placeFilter = $state('');
+	let sortKey = $state<SortKey>('person');
+	let sortAsc = $state(true);
+
+	const filtered = $derived.by(() => {
+		const q = placeFilter.trim().toLowerCase();
+		const rows = q
+			? data.filter((d) => (d.place ?? '').toLowerCase().includes(q))
+			: [...data];
+		rows.sort((a, b) => {
+			const c = compare(sortValue(a, sortKey), sortValue(b, sortKey));
+			return sortAsc ? c : -c;
+		});
+		return rows;
+	});
+
+	function sortValue(d: Person, key: SortKey): string | number {
+		if (key === 'date_of_death') return d.timestamp;
+		return d[key] ?? '';
+	}
+
+	function compare(a: string | number, b: string | number): number {
+		if (typeof a === 'number' && typeof b === 'number') return a - b;
+		return String(a).localeCompare(String(b));
+	}
+
+	function toggleSort(key: SortKey) {
+		if (sortKey === key) sortAsc = !sortAsc;
+		else {
+			sortKey = key;
+			sortAsc = true;
+		}
+	}
+
+	function indicator(key: SortKey): string {
+		if (sortKey !== key) return '';
+		return sortAsc ? ' ▲' : ' ▼';
+	}
+</script>
+
+<div class="table-wrap">
+	<div class="filter-row">
+		<label for="place-filter">Filter by place of death:</label>
+		<input
+			id="place-filter"
+			type="text"
+			bind:value={placeFilter}
+			placeholder="e.g. Gugulethu"
+		/>
+	</div>
+	<table>
+		<thead>
+			<tr>
+				{#each columns as col (col.key)}
+					<th>
+						<button type="button" onclick={() => toggleSort(col.key)}>
+							{col.label}{indicator(col.key)}
+						</button>
+					</th>
+				{/each}
+			</tr>
+		</thead>
+		<tbody>
+			{#each filtered as d (d.id)}
+				<tr>
+					<td>{d.person}</td>
+					<td>{d.date_of_death ?? 'Unknown'}</td>
+					<td>{d.place ?? ''}</td>
+					<td>{d.detail && d.detail !== 'Unknown' ? d.detail : ''}</td>
+				</tr>
+			{/each}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.table-wrap {
+		margin-top: 24px;
+	}
+	.filter-row {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+	.filter-row input {
+		padding: 6px 8px;
+		border: 1px solid #ccc;
+		border-radius: 4px;
+		min-width: 220px;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.95rem;
+	}
+	th,
+	td {
+		text-align: left;
+		padding: 8px 10px;
+		border-bottom: 1px solid #eee;
+		vertical-align: top;
+	}
+	th button {
+		background: none;
+		border: 0;
+		padding: 0;
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+		color: inherit;
+		white-space: nowrap;
+	}
+	th button:hover {
+		color: #2191f2;
+	}
+	tbody tr:nth-child(even) {
+		background: #fafafa;
+	}
+</style>
