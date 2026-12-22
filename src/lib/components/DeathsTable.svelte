@@ -62,46 +62,48 @@
 			placeholder="e.g. Gugulethu"
 		/>
 	</div>
-	<table>
-		<thead>
-			<tr>
-				{#each columns as col (col.key)}
-					<th>
-						<button type="button" onclick={() => toggleSort(col.key)}>
-							{col.label}{indicator(col.key)}
-						</button>
-					</th>
-				{/each}
-				<th class="info-col" aria-label="More information"></th>
-			</tr>
-		</thead>
-		<tbody>
-			{#each filtered as d (d.id)}
+	<div class="table-scroll">
+		<table>
+			<thead>
 				<tr>
-					<td>{d.person}</td>
-					<td>{d.date_of_death ?? 'Unknown'}</td>
-					<td>{d.place ?? ''}</td>
-					<td>{d.detail && d.detail !== 'Unknown' ? d.detail : ''}</td>
-					<td class="info-col">
-						{#if d.hasBio}
-							<a
-								class="info-link"
-								href={`/people/${encodeURIComponent(d.id)}`}
-								title={`More about ${d.person}`}
-								aria-label={`More about ${d.person}`}
-							>
-								<Info size={16} />
-							</a>
-						{:else}
-							<span class="info-off" title="No further information yet">
-								<Info size={16} aria-hidden="true" />
-							</span>
-						{/if}
-					</td>
+					{#each columns as col (col.key)}
+						<th>
+							<button type="button" onclick={() => toggleSort(col.key)}>
+								{col.label}{indicator(col.key)}
+							</button>
+						</th>
+					{/each}
+					<th class="info-col" aria-label="More information"></th>
 				</tr>
-			{/each}
-		</tbody>
-	</table>
+			</thead>
+			<tbody>
+				{#each filtered as d (d.id)}
+					<tr>
+						<td>{d.person}</td>
+						<td>{d.date_of_death ?? 'Unknown'}</td>
+						<td>{d.place ?? ''}</td>
+						<td>{d.detail && d.detail !== 'Unknown' ? d.detail : ''}</td>
+						<td class="info-col">
+							{#if d.hasBio}
+								<a
+									class="info-link"
+									href={`/people/${encodeURIComponent(d.id)}`}
+									title={`More about ${d.person}`}
+									aria-label={`More about ${d.person}`}
+								>
+									<Info size={16} />
+								</a>
+							{:else}
+								<span class="info-off" title="No further information yet">
+									<Info size={16} aria-hidden="true" />
+								</span>
+							{/if}
+						</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</div>
 </div>
 
 <style>
@@ -110,18 +112,24 @@
 	}
 	.filter-row {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 8px;
 		margin-bottom: 12px;
 	}
 	.filter-row input {
+		flex: 1 1 220px;
 		padding: 6px 8px;
 		border: 1px solid #ccc;
 		border-radius: 4px;
 		min-width: 220px;
 	}
+	.table-scroll {
+		overflow-x: auto;
+	}
 	table {
 		width: 100%;
+		min-width: 520px;
 		border-collapse: collapse;
 		font-size: 0.95rem;
 	}

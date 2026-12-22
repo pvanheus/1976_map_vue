@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, onDestroy } from 'svelte';
 	import 'leaflet/dist/leaflet.css';
 	import { popupHtml, UNKNOWN, type Person } from '#lib/person';
 
@@ -19,6 +19,7 @@
 	let Lmod = $state<typeof import('leaflet') | null>(null);
 	let map = $state<import('leaflet').Map | null>(null);
 	let layer = $state<import('leaflet').LayerGroup | null>(null);
+	let cleanup: (() => void) | undefined;
 
 	const TILE_URL = import.meta.env.VITE_TF_KEY
 		? `https://tile.thunderforest.com/cycle/{z}/{x}/{y}.png?apikey=${import.meta.env.VITE_TF_KEY}`
@@ -41,7 +42,15 @@
 		L.tileLayer(TILE_URL, { attribution: ATTRIBUTION }).addTo(m);
 		layer = L.layerGroup().addTo(m);
 		map = m;
+
+		// Mobile URL-bar show/hide changes the dynamic viewport height; Leaflet
+		// tracks window resize but not visualViewport resize.
+		const onVV = () => m.invalidateSize();
+		window.visualViewport?.addEventListener('resize', onVV);
+		cleanup = () => window.visualViewport?.removeEventListener('resize', onVV);
 	});
+
+	onDestroy(() => cleanup?.());
 
 	$effect(() => {
 		const L = Lmod;
@@ -77,7 +86,8 @@
 
 <style>
 	.map {
-		height: 600px;
+		height: clamp(220px, 55vh, 600px);
+		height: clamp(220px, 55dvh, 600px);
 		width: 100%;
 	}
 </style>
