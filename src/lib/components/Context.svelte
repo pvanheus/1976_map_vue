@@ -19,4 +19,7 @@
 			here
 		</a>.
 	</p>
+	<p>
+		I welcome any additional information or corrections. For the technically included, there is a guide to <a href="https://github.com/pvanheus/1976/blob/master/CONTRIBUTING.md">contributing</a> on Github. For others, you can email me at <a href="mailto:pvanheus@gmail.com">pvanheus@gmail.com</a>. This website was created by myself, Peter van Heusden, and is licensed under a <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC</a> license.
+	</p>
 </div>
