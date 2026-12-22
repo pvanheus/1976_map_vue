@@ -18,7 +18,10 @@
 		"lint": "prettier --check ."
 	},
 	"dependencies": {
-		"leaflet": "^1.9.4"
+		"@lucide/svelte": "^1.95.0",
+		"gray-matter": "^4.0.3",
+		"leaflet": "^1.9.4",
+		"marked": "^18.4.4"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^4.0.2",

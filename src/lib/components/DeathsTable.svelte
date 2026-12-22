@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Info from '@lucide/svelte/icons/info';
 	import type { Person } from '#lib/person';
 
 	let { data }: { data: Person[] } = $props();
@@ -71,6 +72,7 @@
 						</button>
 					</th>
 				{/each}
+				<th class="info-col" aria-label="More information"></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -80,6 +82,22 @@
 					<td>{d.date_of_death ?? 'Unknown'}</td>
 					<td>{d.place ?? ''}</td>
 					<td>{d.detail && d.detail !== 'Unknown' ? d.detail : ''}</td>
+					<td class="info-col">
+						{#if d.hasBio}
+							<a
+								class="info-link"
+								href={`/people/${encodeURIComponent(d.id)}`}
+								title={`More about ${d.person}`}
+								aria-label={`More about ${d.person}`}
+							>
+								<Info size={16} />
+							</a>
+						{:else}
+							<span class="info-off" title="No further information yet">
+								<Info size={16} aria-hidden="true" />
+							</span>
+						{/if}
+					</td>
 				</tr>
 			{/each}
 		</tbody>
@@ -129,5 +147,20 @@
 	}
 	tbody tr:nth-child(even) {
 		background: #fafafa;
+	}
+	.info-col {
+		width: 32px;
+		text-align: center;
+	}
+	.info-link {
+		display: inline-flex;
+		color: #2191f2;
+	}
+	.info-link:hover {
+		color: #0b6bcb;
+	}
+	.info-off {
+		display: inline-flex;
+		color: #c0c6cc;
 	}
 </style>

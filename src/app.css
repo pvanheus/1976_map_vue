@@ -150,8 +150,121 @@ a {
 	margin-top: 2px;
 }
 
-.error {
-	color: #b00020;
+/* Leaflet popup content */
+.leaflet-popup-content .deathdate {
+	color: #666;
+}
+.leaflet-popup-content .location {
+	color: #555;
+}
+.leaflet-popup-content .deathdetail {
+	display: block;
+	margin-top: 4px;
+}
+.leaflet-popup-content .popup-more {
+	display: inline-block;
+	margin-top: 6px;
+	font-weight: 600;
+}
+
+/* Person page */
+.person {
+	max-width: 760px;
+}
+.person .card {
+	padding: 24px;
+}
+.back {
+	margin-bottom: 16px;
+}
+.back a {
+	color: #1a6eb5;
+	text-decoration: none;
+}
+.back a:hover {
+	text-decoration: underline;
+}
+.person-header {
+	margin-bottom: 16px;
+}
+.person-header h1 {
+	margin: 0 0 12px;
+	font-size: 1.75rem;
+}
+.record {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 8px 16px;
+	margin: 0 0 8px;
+}
+.record div {
+	display: flex;
+	flex-direction: column;
+}
+.record dt {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #666;
+}
+.record dd {
+	margin: 0;
+	font-weight: 600;
+}
+.view-map {
+	margin: 8px 0 0;
+}
+.view-map a {
+	color: #2191f2;
+	text-decoration: none;
+	font-weight: 600;
+}
+.view-map a:hover {
+	text-decoration: underline;
+}
+.empty {
+	color: #666;
+	font-style: italic;
+}
+
+/* Rendered biography content */
+.bio {
+	line-height: 1.6;
+}
+.bio h1,
+.bio h2,
+.bio h3,
+.bio h4 {
+	margin: 1.2em 0 0.4em;
+	line-height: 1.25;
+}
+.bio p {
+	margin: 0 0 0.8em;
+}
+.bio ul,
+.bio ol {
+	margin: 0 0 0.8em;
+	padding-left: 1.4em;
+}
+.bio a {
+	color: #1a6eb5;
+}
+.bio blockquote {
+	margin: 0 0 0.8em;
+	padding: 4px 12px;
+	border-left: 3px solid #ddd;
+	color: #555;
+}
+.bio img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+.bio code {
+	background: #f4f4f4;
+	padding: 1px 4px;
+	border-radius: 3px;
+	font-size: 0.9em;
 }
 
 @media (max-width: 768px) {

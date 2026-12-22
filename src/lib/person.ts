@@ -1,4 +1,4 @@
-// Data model + loading for the 1976 casualty records.
+// Data model for the 1976 casualty records.
 
 export interface Person {
 	id: string;
@@ -11,12 +11,10 @@ export interface Person {
 	latitude: number;
 	longitude: number;
 	timestamp: number; // epoch seconds; -1 = unknown date
+	hasBio?: boolean;
 }
 
 export const UNKNOWN = -1;
-
-const DATA_URL =
-	'https://raw.githubusercontent.com/pvanheus/1976/master/1976_cape_deaths.json';
 
 export function slugify(name: string): string {
 	return name
@@ -24,15 +22,6 @@ export function slugify(name: string): string {
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-+|-+$/g, '');
-}
-
-export async function fetchDeaths(
-	fetchFn: typeof fetch = fetch,
-): Promise<Person[]> {
-	const res = await fetchFn(DATA_URL);
-	if (!res.ok) throw new Error(`Failed to load data (${res.status})`);
-	const rows = (await res.json()) as Omit<Person, 'id'>[];
-	return rows.map((p) => ({ ...p, id: slugify(p.person) }));
 }
 
 function escapeHtml(s: string): string {
@@ -57,5 +46,10 @@ export function popupHtml(d: Person): string {
 	];
 	if (detail)
 		parts.push(`<span class="deathdetail">${escapeHtml(detail)}</span>`);
+	if (d.hasBio) {
+		parts.push(
+			`<a class="popup-more" href="/people/${encodeURIComponent(d.id)}">More about ${escapeHtml(d.person)}</a>`,
+		);
+	}
 	return parts.join('<br/>');
 }

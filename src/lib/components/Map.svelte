@@ -7,14 +7,17 @@
 		deaths,
 		startTimestamp,
 		endTimestamp,
+		focusId = null,
 	}: {
 		deaths: Person[];
 		startTimestamp: number;
 		endTimestamp: number;
+		focusId?: string | null;
 	} = $props();
 
 	let mapEl: HTMLDivElement | undefined = $state();
 	let Lmod = $state<typeof import('leaflet') | null>(null);
+	let map = $state<import('leaflet').Map | null>(null);
 	let layer = $state<import('leaflet').LayerGroup | null>(null);
 
 	const TILE_URL = import.meta.env.VITE_TF_KEY
@@ -31,33 +34,41 @@
 		if (!mapEl) return;
 		const L = await import('leaflet');
 		Lmod = L;
-		const map = L.map(mapEl, { zoomControl: false }).setView(
+		const m = L.map(mapEl, { zoomControl: false }).setView(
 			[-33.8881, 18.6726],
 			10,
 		);
-		L.tileLayer(TILE_URL, { attribution: ATTRIBUTION }).addTo(map);
-		layer = L.layerGroup().addTo(map);
+		L.tileLayer(TILE_URL, { attribution: ATTRIBUTION }).addTo(m);
+		layer = L.layerGroup().addTo(m);
+		map = m;
 	});
 
 	$effect(() => {
 		const L = Lmod;
 		const lg = layer;
-		if (!L || !lg) return;
+		const m = map;
+		if (!L || !lg || !m) return;
 		const icon = L.icon({
 			iconUrl: 'data:image/svg+xml;base64,' + btoa(CIRCLE_SVG),
 			iconSize: [16, 16],
 		});
 		lg.clearLayers();
+		let focusMarker: import('leaflet').Marker | null = null;
 		for (const d of deaths) {
 			const visible =
 				d.timestamp === UNKNOWN ||
 				(d.timestamp >= startTimestamp && d.timestamp <= endTimestamp);
-			L.marker([d.latitude, d.longitude], {
+			const marker = L.marker([d.latitude, d.longitude], {
 				icon,
 				opacity: visible ? 1 : 0.2,
 			})
 				.bindPopup(popupHtml(d))
 				.addTo(lg);
+			if (focusId && d.id === focusId) focusMarker = marker;
+		}
+		if (focusMarker) {
+			m.setView(focusMarker.getLatLng(), 13);
+			focusMarker.openPopup();
 		}
 	});
 </script>

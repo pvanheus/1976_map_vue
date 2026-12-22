@@ -6,17 +6,14 @@
 	import Map from '#lib/components/Map.svelte';
 	import DeathsTable from '#lib/components/DeathsTable.svelte';
 	import Footer from '#lib/components/Footer.svelte';
-	import { fetchDeaths, UNKNOWN, type Person } from '#lib/person';
+	import { UNKNOWN, type Person } from '#lib/person';
 
-	let deaths = $state<Person[]>([]);
-	let error = $state<string | null>(null);
+	let { data }: { data: { deaths: Person[] } } = $props();
+	const deaths = $derived(data.deaths);
 
-	onMount(async () => {
-		try {
-			deaths = await fetchDeaths();
-		} catch (e) {
-			error = e instanceof Error ? e.message : String(e);
-		}
+	let focusId = $state<string | null>(null);
+	onMount(() => {
+		focusId = new URLSearchParams(window.location.search).get('focus');
 	});
 
 	const MONTHS = [
@@ -52,7 +49,7 @@
 
 	const BOUNDARIES: number[] = [
 		...MONTHS.map(boundary),
-		Math.floor(Date.UTC(1977, 2, 1) / 1000), // start of Mar 77
+		Math.floor(Date.UTC(1977, 2, 1) / 1000),
 	];
 
 	let lo = $state(0);
@@ -144,11 +141,7 @@
 			</div>
 		</div>
 
-		{#if error}
-			<p class="error">Failed to load data: {error}</p>
-		{:else}
-			<Map {deaths} {startTimestamp} {endTimestamp} />
-		{/if}
+		<Map {deaths} {startTimestamp} {endTimestamp} {focusId} />
 	</div>
 
 	<div id="tableWrapper">
