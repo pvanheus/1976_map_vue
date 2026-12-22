@@ -27,8 +27,9 @@ repository, https://github.com/pvanheus/1976, mounted here as a git submodule at
 - `id` is a stable slug (e.g. `abduragman-allie`) and keys the person pages.
 - `timestamp` is epoch seconds; `-1` = unknown date.
 - Biographies are Markdown at `content/people/<id>.md` with YAML frontmatter:
-  `id` and `name` required; `born`, `died`, `birth_place`, `portrait`, `sources`
-  optional. Schema documented in `content/people/README.md`.
+  `id` required; `name`, `born`, `birth_place`, `sources` optional (rendered when
+  present); `died` and `portrait` parsed but not yet displayed. Full contributor
+  guide in `content/CONTRIBUTING.md`.
 
 ## Build-time content pipeline
 
@@ -86,6 +87,7 @@ npm run lint       # prettier --check
 
 ## Adding a biography
 
-Create `content/people/<id>.md` with frontmatter + Markdown body, then commit
-and push it in the `content/` submodule. All pages are prerendered at build, so
-a data/bio change requires a rebuild (push to this repo, or a Netlify build).
+Create `content/people/<id>.md` with frontmatter + Markdown body and push it to
+`pvanheus/1976` (see that repo's `CONTRIBUTING.md`). A GitHub Action in
+`pvanheus/1976` bumps this repo's submodule pointer and pushes, which triggers
+the Netlify deploy. All pages are prerendered at build.

@@ -7,6 +7,13 @@
 	const death = $derived(data.death);
 	const bio = $derived(data.bio);
 	const name = $derived(death?.person ?? bio?.meta.name ?? 'Unknown');
+	const sources = $derived(
+		bio == null || bio.meta.sources == null
+			? []
+			: Array.isArray(bio.meta.sources)
+				? bio.meta.sources
+				: [bio.meta.sources],
+	);
 </script>
 
 <svelte:head>
@@ -54,7 +61,33 @@
 			</header>
 
 			{#if bio}
+				{#if bio.meta.born || bio.meta.birth_place}
+					<dl class="record bio-meta">
+						{#if bio.meta.born}
+							<div>
+								<dt>Born</dt>
+								<dd>{bio.meta.born}</dd>
+							</div>
+						{/if}
+						{#if bio.meta.birth_place}
+							<div>
+								<dt>Birthplace</dt>
+								<dd>{bio.meta.birth_place}</dd>
+							</div>
+						{/if}
+					</dl>
+				{/if}
 				<div class="bio">{@html bio.html}</div>
+				{#if sources.length > 0}
+					<section class="sources">
+						<h2>Sources</h2>
+						<ul>
+							{#each sources as s}
+								<li>{s}</li>
+							{/each}
+						</ul>
+					</section>
+				{/if}
 			{:else}
 				<p class="empty">
 					No further biographical information has been added yet.

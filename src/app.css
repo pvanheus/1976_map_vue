@@ -211,6 +211,9 @@ a {
 	margin: 0;
 	font-weight: 600;
 }
+.bio-meta {
+	margin-top: 12px;
+}
 .view-map {
 	margin: 8px 0 0;
 }
@@ -265,6 +268,22 @@ a {
 	padding: 1px 4px;
 	border-radius: 3px;
 	font-size: 0.9em;
+}
+.sources {
+	margin-top: 24px;
+	padding-top: 16px;
+	border-top: 1px solid var(--border);
+}
+.sources h2 {
+	font-size: 1.1rem;
+	margin: 0 0 8px;
+}
+.sources ul {
+	margin: 0;
+	padding-left: 1.4em;
+}
+.sources li {
+	margin: 0 0 4px;
 }
 
 @media (max-width: 768px) {
