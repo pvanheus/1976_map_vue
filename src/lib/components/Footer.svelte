@@ -10,7 +10,8 @@
 		rel="noreferrer"
 	>
 		CC 3.0 BY
-	</a>
+	</a>. 
+	This website was created by Peter van Heusden, and content is licensed under a <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC</a> license unless otherwise stated.
 </div>
 
 <style>
