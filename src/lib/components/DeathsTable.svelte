@@ -51,6 +51,10 @@
 		if (sortKey !== key) return '';
 		return sortAsc ? ' ▲' : ' ▼';
 	}
+
+	function codText(d: Person): string {
+		return d.detail && d.detail !== 'Unknown' ? d.detail : '';
+	}
 </script>
 
 <div class="table-wrap">
@@ -65,6 +69,14 @@
 	</div>
 	<div class="table-scroll">
 		<table>
+			<colgroup>
+				<col class="col-name" />
+				<col class="col-date" />
+				<col class="col-age" />
+				<col class="col-place" />
+				<col />
+				<col class="col-info" />
+			</colgroup>
 			<thead>
 				<tr>
 					{#each columns as col (col.key)}
@@ -80,11 +92,15 @@
 			<tbody>
 				{#each filtered as d (d.id)}
 					<tr>
-						<td>{d.person}</td>
-						<td>{d.date_of_death ?? 'Unknown'}</td>
-						<td>{d.age ?? ''}</td>
-						<td>{d.place ?? ''}</td>
-						<td>{d.detail && d.detail !== 'Unknown' ? d.detail : ''}</td>
+						<td class="truncate" title={d.person}>{d.person}</td>
+						<td class="nowrap">{d.date_of_death ?? 'Unknown'}</td>
+						<td class="nowrap">{d.age ?? ''}</td>
+						<td class="truncate" title={d.place || undefined}>
+							{d.place ?? ''}
+						</td>
+						<td title={codText(d) || undefined}>
+							<span class="cod-clamp">{codText(d)}</span>
+						</td>
 						<td class="info-col">
 							{#if d.hasBio}
 								<a
@@ -131,9 +147,40 @@
 	}
 	table {
 		width: 100%;
-		min-width: 520px;
+		min-width: 700px;
 		border-collapse: collapse;
 		font-size: 0.95rem;
+		table-layout: fixed;
+	}
+	.col-name {
+		width: 26%;
+	}
+	.col-date {
+		width: 17ch;
+	}
+	.col-age {
+		width: 11ch;
+	}
+	.col-place {
+		width: 17ch;
+	}
+	.col-info {
+		width: 32px;
+	}
+	.truncate {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.nowrap {
+		white-space: nowrap;
+	}
+	.cod-clamp {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
 	th,
 	td {
@@ -159,7 +206,6 @@
 		background: #fafafa;
 	}
 	.info-col {
-		width: 32px;
 		text-align: center;
 	}
 	.info-link {
