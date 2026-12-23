@@ -4,10 +4,11 @@
 
 	let { data }: { data: Person[] } = $props();
 
-	type SortKey = 'person' | 'date_of_death' | 'place' | 'detail';
+	type SortKey = 'person' | 'date_of_death' | 'age' | 'place' | 'detail';
 	const columns: { key: SortKey; label: string }[] = [
 		{ key: 'person', label: 'Name' },
 		{ key: 'date_of_death', label: 'Date of Death' },
+		{ key: 'age', label: 'Age' },
 		{ key: 'place', label: 'Place' },
 		{ key: 'detail', label: 'COD' },
 	];
@@ -81,6 +82,7 @@
 					<tr>
 						<td>{d.person}</td>
 						<td>{d.date_of_death ?? 'Unknown'}</td>
+						<td>{d.age ?? ''}</td>
 						<td>{d.place ?? ''}</td>
 						<td>{d.detail && d.detail !== 'Unknown' ? d.detail : ''}</td>
 						<td class="info-col">
