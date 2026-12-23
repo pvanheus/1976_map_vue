@@ -20,6 +20,13 @@
 		</a>.
 	</p>
 	<p>
-		I welcome any additional information or corrections. For the technically included, there is a guide to <a href="https://github.com/pvanheus/1976/blob/master/CONTRIBUTING.md">contributing</a> on Github. For others, you can email me at <a href="mailto:pvanheus@gmail.com">pvanheus@gmail.com</a>.
+		I welcome any additional information or corrections. For the technically
+		included, there is a guide to <a
+			href="https://github.com/pvanheus/1976/blob/master/CONTRIBUTING.md"
+		>
+			contributing
+		</a>
+		on Github. For others, you can email me at
+		<a href="mailto:pvanheus@gmail.com">pvanheus@gmail.com</a>.
 	</p>
 </div>
